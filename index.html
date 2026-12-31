@@ -83,6 +83,37 @@
     footer { border-top: 1px solid var(--line); padding: 26px 0 36px; color: var(--muted); font-size: .84rem; }
     footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
     footer p { margin: 0; }
+    /* An alternating timeline on desktop, a single readable column on phones. */
+    .experience-timeline { list-style: none; padding: 12px 0 0; margin: 0; }
+    .timeline-item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr); padding-bottom: 24px; }
+    .timeline-item::before { content: ""; position: absolute; left: 50%; top: 34px; bottom: -34px; width: 2px; background: #a9c8ba; transform: translateX(-50%); }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item:last-child::before { display: none; }
+    .timeline-item::after { content: ""; position: absolute; left: 50%; top: 34px; transform: translate(-50%, -50%); z-index: 2; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); border: 3px solid var(--background); box-shadow: 0 0 0 1px #8fb5a3; }
+    .timeline-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; grid-column: 1; min-width: 0; overflow-wrap: anywhere; }
+    .timeline-item:nth-child(even) .timeline-card { grid-column: 3; }
+    .timeline-card::before { content: ""; position: absolute; height: 1px; width: 40px; right: -41px; top: 33px; background: #a9c8ba; }
+    .timeline-item:nth-child(even) .timeline-card::before { left: -41px; right: auto; }
+    .timeline-card summary { position: relative; display: grid; gap: 5px; padding: 23px 48px 23px 23px; cursor: pointer; list-style: none; }
+    .timeline-card summary::-webkit-details-marker { display: none; }
+    .timeline-card summary::marker { content: ""; }
+    .timeline-card summary:hover { background: #edf4ee; border-radius: 8px; }
+    .timeline-card summary:focus-visible { outline: 3px solid #317e6c; outline-offset: 3px; border-radius: 8px; }
+    .timeline-date { color: var(--accent); font-weight: 650; font-size: .82rem; }
+    .timeline-role { color: var(--ink); font-size: 1.07rem; font-weight: 670; line-height: 1.4; letter-spacing: -.012em; }
+    .timeline-org { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+    .timeline-toggle { position: absolute; color: var(--accent); right: 17px; top: 21px; width: 24px; height: 24px; border: 1px solid #b6ccc1; border-radius: 50%; display: grid; place-items: center; }
+    .timeline-toggle::after { content: "+"; line-height: 1; font-size: 1.15rem; }
+    .timeline-card[open] .timeline-toggle::after { content: "−"; }
+    .timeline-description { border-top: 1px solid var(--line); margin: 0 23px; padding: 17px 0 20px; color: var(--text); font-size: .91rem; }
+    .timeline-description p:last-child { margin-bottom: 0; }
+    @media (max-width: 760px) {
+      .timeline-item { display: block; padding-left: 31px; padding-bottom: 20px; }
+      .timeline-item::before, .timeline-item::after { left: 9px; }
+      .timeline-card::before, .timeline-item:nth-child(even) .timeline-card::before { left: -23px; right: auto; width: 22px; }
+      .timeline-card summary { padding-left: 18px; padding-right: 43px; }
+      .timeline-description { margin: 0 18px; }
+    }
     @media(max-width: 800px) {
       .wrap { width: calc(100% - 42px); }
       .intro { grid-template-columns: 1fr; gap: 30px; padding: 46px 0; }
@@ -115,7 +146,6 @@
           <a href="#research">Research</a>
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
-          <a href="#teaching">Teaching</a>
           <a href="cv.pdf">CV</a>
         </div>
       </nav>
@@ -212,36 +242,100 @@
 
     <section class="section" id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Experience</h2>
-      <article class="record">
-        <div>
-          <h3>LUMS Learning Institute — Capstone Project Intern</h3>
-          <p>Collaborated with physicians on digital health prototypes, including resource-efficient mobile inference and AI-assisted clinical reporting.</p>
-        </div>
-        <span class="date">Jul 2026 – present</span>
-      </article>
-      <article class="record">
-        <div>
-          <h3>Techlogix — Software Engineering Intern</h3>
-          <p>Developed and tested banking application components within Oracle Banking Digital Experience.</p>
-        </div>
-        <span class="date">Jul – Aug 2026</span>
-      </article>
-      <article class="record">
-        <div>
-          <h3>Bank of Punjab — Software Engineering Intern</h3>
-          <p>Built an internal employee management system using Java, JSP/Servlets and MySQL.</p>
-        </div>
-        <span class="date">May – Jul 2025</span>
-      </article>
-    </section>
-
-    <section class="section" id="teaching" aria-labelledby="teaching-heading">
-      <h2 id="teaching-heading">Teaching</h2>
-      <p class="section-note">I have been a teaching assistant at LUMS for courses spanning introductory programming, data science and graduate-level natural language processing.</p>
-      <div class="record"><div><h3>CS5316 — Natural Language Processing</h3><p>Graduate-level coursework</p></div><span class="date">Aug 2026 – present</span></div>
-      <div class="record"><div><h3>CS200 — Introduction to Programming</h3></div><span class="date">Aug 2026 – present</span></div>
-      <div class="record"><div><h3>CS334 — Data Science</h3></div><span class="date">Dec 2025 – present</span></div>
-      <div class="record"><div><h3>CS100 — Computational Problem Solving</h3></div><span class="date">Sep – Dec 2025</span></div>
+      <ol class="experience-timeline" aria-label="Professional and teaching experience, most recent start dates first">
+        <li class="timeline-item">
+          <details class="timeline-card">
+            <summary>
+              <span class="timeline-date"><time datetime="2026-08">Aug 2026</time> – Present</span>
+              <span class="timeline-role">Teaching Assistant · Natural Language Processing</span>
+              <span class="timeline-org">LUMS · CS5316 (graduate level)</span>
+              <span class="timeline-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="timeline-description">
+              <p>Supported graduate coursework on RNNs, transformers and large language models. Developed and graded programming assignments and guided students through model implementation, fine-tuning and evaluation.</p>
+            </div>
+          </details>
+        </li>
+        <li class="timeline-item">
+          <details class="timeline-card">
+            <summary>
+              <span class="timeline-date"><time datetime="2026-08">Aug 2026</time> – Present</span>
+              <span class="timeline-role">Teaching Assistant · Introduction to Programming</span>
+              <span class="timeline-org">LUMS · CS200</span>
+              <span class="timeline-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="timeline-description">
+              <p>Designed and conducted C++ programming labs covering programming fundamentals and object-oriented programming. Prepared lab materials and assisted students with implementation and debugging.</p>
+            </div>
+          </details>
+        </li>
+        <li class="timeline-item">
+          <details class="timeline-card">
+            <summary>
+              <span class="timeline-date"><time datetime="2026-07">Jul 2026</time> – Present</span>
+              <span class="timeline-role">Digital Health Capstone Project Intern</span>
+              <span class="timeline-org">LUMS Learning Institute</span>
+              <span class="timeline-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="timeline-description">
+              <p>Collaborated with physicians on digital health prototypes, including efficient on-device maternal health assessment and AI-assisted radiology reporting.</p>
+              <p>Optimized a MobileNet model through knowledge distillation and quantization, reducing desktop CPU inference latency by 65.5% and model size by 64.5% in the evaluated configuration.</p>
+            </div>
+          </details>
+        </li>
+        <li class="timeline-item">
+          <details class="timeline-card">
+            <summary>
+              <span class="timeline-date"><time datetime="2026-07">Jul 2026</time> – <time datetime="2026-08">Aug 2026</time></span>
+              <span class="timeline-role">Software Engineering Intern</span>
+              <span class="timeline-org">Techlogix</span>
+              <span class="timeline-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="timeline-description">
+              <p>Developed and tested Oracle JET and Knockout.js components for Oracle Banking Digital Experience, integrating UI features with existing backend services.</p>
+            </div>
+          </details>
+        </li>
+        <li class="timeline-item">
+          <details class="timeline-card">
+            <summary>
+              <span class="timeline-date"><time datetime="2025-12">Dec 2025</time> – Present</span>
+              <span class="timeline-role">Teaching Assistant · Data Science</span>
+              <span class="timeline-org">LUMS · CS334</span>
+              <span class="timeline-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="timeline-description">
+              <p>Developed and graded assignments on feature engineering and model evaluation. Mentored student project groups through data preprocessing and machine learning experiments.</p>
+            </div>
+          </details>
+        </li>
+        <li class="timeline-item">
+          <details class="timeline-card">
+            <summary>
+              <span class="timeline-date"><time datetime="2025-09">Sep 2025</time> – <time datetime="2025-12">Dec 2025</time></span>
+              <span class="timeline-role">Teaching Assistant · Computational Problem Solving</span>
+              <span class="timeline-org">LUMS · CS100</span>
+              <span class="timeline-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="timeline-description">
+              <p>Designed and conducted introductory programming labs, prepared assignments and pre-lab manuals, and supported students with programming exercises and debugging.</p>
+            </div>
+          </details>
+        </li>
+        <li class="timeline-item">
+          <details class="timeline-card">
+            <summary>
+              <span class="timeline-date"><time datetime="2025-05">May 2025</time> – <time datetime="2025-07">Jul 2025</time></span>
+              <span class="timeline-role">Software Engineering Intern</span>
+              <span class="timeline-org">Bank of Punjab</span>
+              <span class="timeline-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="timeline-description">
+              <p>Built an internal Java employee management system with JSP/Servlets and MySQL, including employee CRUD operations, role-based authentication, session management and input validation.</p>
+            </div>
+          </details>
+        </li>
+      </ol>
     </section>
   </main>
   <footer>
