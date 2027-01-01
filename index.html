@@ -6,8 +6,9 @@
   <meta name="description" content="Rahym Faisal Khan, Computer Science student at LUMS. Research and projects in machine learning systems, software engineering and distributed systems.">
   <meta name="theme-color" content="#faf9f5">
   <title>Rahym Faisal Khan | Computer Science at LUMS</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="canonical" href="https://rahymfaisalkhan.github.io/">
+  <script defer src="map.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -33,9 +34,18 @@
           <a href="https://www.linkedin.com/in/rahym-faisal-633a6b2b4/">LinkedIn ↗</a>
         </div>
       </div>
-      <figure>
-        <img src="graph.svg" alt="Two densely connected groups of nodes linked by a single orange edge." width="440" height="330">
-        <figcaption>Fig. 1 &nbsp; A graph bottleneck · <a href="#taso">TASO-GMoE ↓</a></figcaption>
+      <figure aria-label="Explore my work">
+        <div class="map">
+          <canvas aria-hidden="true"></canvas>
+          <a href="#research" style="left:48%;top:11%"><span>Research</span></a>
+          <a href="#graph-learning" style="left:15%;top:34%"><span>Graph ML</span></a>
+          <a href="#experience" style="left:84%;top:30%"><span>Teaching</span></a>
+          <a href="#projects" style="left:49%;top:44%"><span>Projects</span></a>
+          <a href="#systems" style="left:17%;top:68%"><span>Systems</span></a>
+          <a href="#internships" style="left:81%;top:65%"><span>Internships</span></a>
+          <a href="#health" style="left:51%;top:85%"><span>Digital health</span></a>
+        </div>
+        <figcaption>Select a node to explore my work</figcaption>
       </figure>
     </section>
     <section class="section" id="research" aria-labelledby="research-heading">
@@ -54,13 +64,13 @@
         <a href="https://github.com/RahymFaisalKhan">GitHub profile ↗</a>
       </div>
       <div class="project-grid">
-        <article class="project">
+        <article class="project" id="graph-learning">
           <p class="category">Graph learning</p>
           <h3 id="taso"><a href="https://github.com/RahymFaisalKhan/TASO-GMoE">TASO-GMoE ↗</a></h3>
           <p>How should a graph neural network route information when many paths pass through a few nodes? I designed a way to use graph structure to select among GCN, GraphSAGE and GIN/GINE experts.</p>
           <p class="tools">Python · PyTorch · Graph neural networks</p>
         </article>
-        <article class="project">
+        <article class="project" id="systems">
           <p class="category">Distributed systems</p>
           <h3>Raft consensus implementation</h3>
           <p>Implemented a replicated state machine with leader election, log replication, heartbeats and majority-based commit logic. Explored how Raft makes distributed consensus easier to reason about.</p>
@@ -72,7 +82,7 @@
           <p>Compared temporal convolutional and recurrent models for decoding motor behavior from sparse neural recordings, examining the effects of data sparsity and model architecture.</p>
           <p class="tools">Python · PyTorch · Temporal modeling</p>
         </article>
-        <article class="project">
+        <article class="project" id="health">
           <p class="category">Efficient machine learning</p>
           <h3>Maternal health assessment</h3>
           <p>Optimized a MobileNet model through distillation and quantization, integrating it into an Android prototype for on-device inference.</p>
@@ -121,7 +131,7 @@
             </div>
           </details>
         </li>
-        <li class="timeline-item">
+        <li class="timeline-item" id="internships">
           <details class="timeline-card">
             <summary>
               <span class="timeline-date"><time datetime="2026-07">Jul 2026</time> – Present</span>
