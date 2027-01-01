@@ -4,106 +4,87 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Rahym Faisal Khan, Computer Science student at LUMS. Research and projects in machine learning systems, software engineering and distributed systems.">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#072f55">
   <title>Rahym Faisal Khan | Computer Science at LUMS</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <link rel="canonical" href="https://rahymfaisalkhan.github.io/">
-  <script defer src="map.js"></script>
+  <script defer src="map.js?v=4"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap">
-    <nav aria-label="Main">
-      <a class="brand" href="#top" aria-label="Rahym Faisal Khan, home">RFK</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top">Rahym Faisal Khan</a>
+      <a href="#about">About</a>
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
-      <a href="cv.pdf">CV ↗</a>
+      <a href="cv.pdf">CV</a>
     </nav>
   </header>
-  <main class="wrap" id="main">
-    <section class="intro" aria-labelledby="name" id="about">
-      <div>
-        <p class="category">Computer Science · LUMS</p>
-        <h1 id="name">Rahym Faisal Khan</h1>
-        <p>I’m a computer science undergraduate at Lahore University of Management Sciences, expecting to graduate in June 2027.</p>
-        <p>I’m interested in machine learning and distributed systems. For my thesis, I study whether predicting build failures can help teams run fewer builds without missing bugs.</p>
-        <div class="contact">
-          <a class="primary" href="cv.pdf">View CV <span>↗</span></a>
-          <a href="https://github.com/RahymFaisalKhan">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/rahym-faisal-633a6b2b4/">LinkedIn ↗</a>
-        </div>
+  <div class="layout wrap">
+    <aside aria-label="Profile">
+      <strong>Rahym Faisal Khan</strong>
+      <p>BS Computer Science<br>Lahore University of Management Sciences</p>
+      <p>Expected June&nbsp;2027</p>
+      <div class="links">
+        <a href="cv.pdf">CV (PDF)</a>
+        <a href="https://github.com/RahymFaisalKhan">GitHub</a>
+        <a href="https://www.linkedin.com/in/rahym-faisal-633a6b2b4/">LinkedIn</a>
       </div>
+    </aside>
       <figure aria-label="Explore my work">
         <div class="map">
           <canvas aria-hidden="true"></canvas>
           <a href="#research" style="left:48%;top:11%"><span>Research</span></a>
           <a href="#graph-learning" style="left:15%;top:34%"><span>Graph ML</span></a>
-          <a href="#experience" style="left:84%;top:30%"><span>Teaching</span></a>
+          <a href="#experience" style="left:81%;top:30%"><span>Teaching</span></a>
           <a href="#projects" style="left:49%;top:44%"><span>Projects</span></a>
           <a href="#systems" style="left:17%;top:68%"><span>Systems</span></a>
           <a href="#internships" style="left:81%;top:65%"><span>Internships</span></a>
           <a href="#health" style="left:51%;top:85%"><span>Digital health</span></a>
         </div>
-        <figcaption>Select a node to explore my work</figcaption>
+        <figcaption>Explore by topic</figcaption>
       </figure>
+    <main id="main">
+    <section id="about">
+      <h1>About</h1>
+      <p>I’m Rahym, a final-year computer science student at Lahore University of Management Sciences (LUMS). I study machine learning and distributed systems. My <a href="#research">senior thesis</a> asks whether a model that’s better at predicting software failures can also reduce the number of builds a team runs.</p>
+      <p>At the LUMS Learning Institute, I’ve worked with physicians on <a href="#health">a maternal health app and a radiology reporting tool</a>. I’ve also been a <a href="#experience">teaching assistant</a> for courses ranging from introductory programming to graduate natural language processing.</p>
     </section>
-    <section class="section" id="research" aria-labelledby="research-heading">
-      <h2 id="research-heading">Research</h2>
+    <section id="research">
+      <h2>Research</h2>
+      <p>When several developers submit changes, a continuous integration system can test them together. A passing batch saves work. A failed batch can mean running more builds to identify which change broke it.</p>
+      <p>Can a better prediction of which changes will fail help a team run fewer builds? I’m comparing three predictors across 42 open-source projects. I look at how teams group changes, what build history the predictor can use, and when failures are detected.</p>
+      <p class="thesis"><strong>Senior thesis</strong> · <em>Evaluating Build-Outcome Predictors for Prediction-Guided Continuous Integration Batching</em><br>Supervised by Dr. Abdul Ali Bangash. Manuscript in preparation.</p>
+    </section>
+    <section id="projects">
+      <h2>Selected projects</h2>
+      <article id="graph-learning">
+        <h3 id="taso"><a href="https://github.com/RahymFaisalKhan/TASO-GMoE">TASO-GMoE</a></h3>
+        <p>When many paths in a graph pass through a few nodes, information can get lost. I designed a routing method that uses graph structure to choose among three graph neural network architectures, GCN, GraphSAGE and GIN/GINE.</p>
+      </article>
+      <article id="systems">
+        <h3>Raft consensus in Go</h3>
+        <p>I built a replicated state machine in Go. Servers elect a leader, replicate log entries over RPC and commit changes once a majority agrees.</p>
+      </article>
       <article>
-        <p class="category">Senior thesis · Manuscript in preparation</p>
-        <h3>Evaluating Build-Outcome Predictors for Prediction-Guided Continuous Integration Batching</h3>
-        <p class="meta">Supervised by Dr. Abdul Ali Bangash</p>
-        <p>Does a more accurate prediction of whether a build will pass actually save work? In continuous integration, teams can test several changes together to reduce the number of builds. If the batch fails, finding the responsible change can take extra builds.</p>
-        <p>I compare three predictors across 42 open-source projects, examining how batching rules and the build history available to each predictor affect redundant builds and failure detection.</p>
+        <h3>Decoding movement from neural recordings</h3>
+        <p>I compared temporal convolutional and recurrent networks in PyTorch to see how well they could predict motor behavior from sparse Purkinje-cell recordings.</p>
+      </article>
+      <article id="health">
+        <h3>Maternal health assessment on Android</h3>
+        <p>I used knowledge distillation and quantization to fit a MobileNet model into an Android prototype. The model was 64.5% smaller, and inference latency fell by 65.5% in desktop CPU tests.</p>
+      </article>
+      <article>
+        <h3>Radiology reporting</h3>
+        <p>I built a React and Node.js application that drafts clinical impressions from structured findings. Physicians can review, edit and approve each draft.</p>
+      </article>
+      <article>
+        <h3>UNIX shell</h3>
+        <p>I wrote a shell in C that runs scripts and interactive commands, handles quoted arguments and supports pipelines, I/O redirection and conditional execution.</p>
       </article>
     </section>
-    <section class="section" id="projects" aria-labelledby="projects-heading">
-      <div class="section-header">
-        <h2 id="projects-heading">Selected projects</h2>
-        <a href="https://github.com/RahymFaisalKhan">GitHub profile ↗</a>
-      </div>
-      <div class="project-grid">
-        <article class="project" id="graph-learning">
-          <p class="category">Graph learning</p>
-          <h3 id="taso"><a href="https://github.com/RahymFaisalKhan/TASO-GMoE">TASO-GMoE ↗</a></h3>
-          <p>How should a graph neural network route information when many paths pass through a few nodes? I designed a way to use graph structure to select among GCN, GraphSAGE and GIN/GINE experts.</p>
-          <p class="tools">Python · PyTorch · Graph neural networks</p>
-        </article>
-        <article class="project" id="systems">
-          <p class="category">Distributed systems</p>
-          <h3>Raft consensus implementation</h3>
-          <p>Implemented a replicated state machine with leader election, log replication, heartbeats and majority-based commit logic. Explored how Raft makes distributed consensus easier to reason about.</p>
-          <p class="tools">Go · RPC · Concurrency</p>
-        </article>
-        <article class="project">
-          <p class="category">Deep learning</p>
-          <h3>Neural decoding from Purkinje-cell recordings</h3>
-          <p>Compared temporal convolutional and recurrent models for decoding motor behavior from sparse neural recordings, examining the effects of data sparsity and model architecture.</p>
-          <p class="tools">Python · PyTorch · Temporal modeling</p>
-        </article>
-        <article class="project" id="health">
-          <p class="category">Efficient machine learning</p>
-          <h3>Maternal health assessment</h3>
-          <p>Optimized a MobileNet model through distillation and quantization, integrating it into an Android prototype for on-device inference.</p>
-          <p class="result">In desktop CPU tests, inference latency fell by 65.5% and model size by 64.5%.</p>
-          <p class="tools">Kotlin · MobileNet · Knowledge distillation</p>
-        </article>
-        <article class="project">
-          <p class="category">Clinical software</p>
-          <h3>AI-assisted radiology reporting</h3>
-          <p>Developed an application that generates draft clinical impressions from structured findings and supports physician review, editing and approval.</p>
-          <p class="tools">React · Node.js · Generative AI</p>
-        </article>
-        <article class="project">
-          <p class="category">Systems programming</p>
-          <h3>UNIX shell</h3>
-          <p>Built an interactive and scriptable shell with process execution, quoting-aware parsing, pipelines, I/O redirection and conditional command chaining.</p>
-          <p class="tools">C · Linux · System calls</p>
-        </article>
-      </div>
-    </section>
-
     <section class="section" id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Experience</h2>
       <ol class="experience-timeline" aria-label="Professional and teaching experience, most recent start dates first">
@@ -194,12 +175,8 @@
         </li>
       </ol>
     </section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <a href="#top">Back to top ↑</a>
-      <p><a href="https://github.com/RahymFaisalKhan">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/rahym-faisal-633a6b2b4/">LinkedIn</a> &nbsp;·&nbsp; <a href="cv.pdf">CV</a></p>
-    </div>
-  </footer>
+    </main>
+  </div>
+  <footer class="wrap"><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

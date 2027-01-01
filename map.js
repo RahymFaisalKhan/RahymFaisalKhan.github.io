@@ -107,3 +107,16 @@ for (const link of [...links, ...document.querySelectorAll('header nav a')]) {
   link.onpointerenter = link.onfocus = () => highlight(index);
   link.onpointerleave = link.onblur = () => highlight(-1);
 }
+
+// Follow the section currently being read.
+const sections = [...document.querySelectorAll('main section')];
+const navigation = [...document.querySelectorAll('nav a')];
+function markSection() {
+  const current = sections.filter(section => section.getBoundingClientRect().top <= 100).pop() || sections[0];
+  for (const link of navigation) {
+    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll', markSection, {passive: true});
+markSection();
