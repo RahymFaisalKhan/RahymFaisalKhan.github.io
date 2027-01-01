@@ -4,195 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Rahym Faisal Khan, Computer Science student at LUMS. Research and projects in machine learning systems, software engineering and distributed systems.">
-  <meta name="theme-color" content="#f8f8f4">
-  <title>Rahym Faisal Khan</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --background: #f8f8f4;
-      --surface: #fff;
-      --ink: #1e2928;
-      --text: #394542;
-      --muted: #596965;
-      --accent: #14695f;
-      --line: #d9e0da;
-      --soft: #eaf2ec;
-      --max: 1060px;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--background); color: var(--text);
-      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible { outline: 3px solid #317e6c; outline-offset: 4px; border-radius: 4px; }
-    .wrap { width: min(var(--max), calc(100% - 72px)); margin-inline: auto; }
-    header { border-bottom: 1px solid var(--line); }
-    nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 77px; }
-    .brand { font-family: Georgia, serif; font-weight: bold; font-size: 1.04rem; color: var(--ink); text-decoration: none; letter-spacing: -.02em; }
-    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
-    .nav-links a { color: var(--text); font-weight: 550; font-size: .88rem; text-decoration: none; }
-    .nav-links a:hover { color: var(--accent); text-decoration: underline; }
-    .skip { position: absolute; left: 16px; top: -100px; z-index: 99; background: #fff; padding: .75rem; }
-    .skip:focus { top: 8px; }
-    .intro { padding: 76px 0 62px; display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(220px, 1fr); gap: 65px; align-items: start; }
-    .kicker { font-size: .86rem; color: var(--accent); font-weight: 650; margin: 0 0 14px; }
-    h1, h2, h3 { color: var(--ink); line-height: 1.16; }
-    h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.048em; font-size: clamp(3rem, 6.1vw, 5.1rem); margin: 0 0 23px; }
-    h2 { font-family: Georgia, "Times New Roman", serif; font-size: 2.1rem; font-weight: 400; letter-spacing: -.033em; margin: 0 0 25px; }
-    h3 { font-size: 1.13rem; font-weight: 670; margin: 0; letter-spacing: -.02em; }
-    p { margin: 0 0 14px; }
-    .lead { font-size: 1.13rem; line-height: 1.75; max-width: 640px; }
-    .contact { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; align-items: center; }
-    .button { display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 6px; padding: 10px 17px; text-decoration: none; font-weight: 650; font-size: .87rem; color: var(--ink); background: #fff; }
-    .button:hover { border-color: var(--accent); color: var(--accent); }
-    .button.primary { background: var(--accent); border-color: var(--accent); color: white; }
-    .button.primary:hover { background: #0c5148; }
-    .arrow { font-size: .98em; }
-    .profile { margin-top: 13px; border-left: 2px solid #a9c8ba; padding: 9px 0 9px 25px; }
-    .profile h2 { font-family: inherit; font-size: .81rem; font-weight: 650; letter-spacing: .015em; color: var(--muted); margin: 0 0 13px; }
-    .profile p { font-size: .92rem; margin-bottom: 20px; }
-    .profile strong { color: var(--ink); }
-    .profile ul { margin: 0; padding: 0; list-style: none; font-size: .91rem; }
-    .profile li { margin: 0 0 9px; }
-    .section { padding: 42px 0 45px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
-    .section-header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-    .section-header h2 { margin-bottom: 24px; }
-    .section-header a { font-size: .88rem; font-weight: 550; }
-    .research { background: var(--soft); border: 1px solid #d5e3d9; border-radius: 10px; padding: 30px; display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 34px; }
-    .research h3 { font-size: 1.37rem; max-width: 620px; line-height: 1.35; }
-    .meta { color: var(--muted); font-size: .84rem; margin: 7px 0 13px; }
-    .research p:last-child { margin-bottom: 0; }
-    .status { font-size: .81rem; font-weight: 600; color: var(--accent); margin-top: 16px; }
-    .research-stats { border-left: 1px solid #cbdacf; padding-left: 24px; display: flex; flex-direction: column; justify-content: center; gap: 19px; }
-    .metric strong { display: block; font-family: Georgia, serif; font-size: 2rem; font-weight: 400; line-height: 1.1; letter-spacing: -.05em; color: var(--ink); }
-    .metric span { color: var(--muted); display: block; font-size: .8rem; margin-top: 4px; }
-    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 17px; }
-    .project { padding: 25px; border: 1px solid var(--line); background: var(--surface); border-radius: 9px; display: flex; flex-direction: column; gap: 11px; }
-    .project .category { font-size: .77rem; font-weight: 650; color: var(--accent); margin: 0; }
-    .project h3 { line-height: 1.3; font-size: 1.18rem; }
-    .project p { margin: 0; font-size: .93rem; }
-    .project .result { color: var(--ink); font-size: .88rem; font-weight: 550; }
-    .project .tools { padding-top: 13px; border-top: 1px solid var(--line); margin-top: auto; color: var(--muted); font-size: .79rem; }
-    .record { display: grid; grid-template-columns: minmax(0,1fr) 195px; gap: 20px; padding: 19px 0; border-bottom: 1px solid var(--line); }
-    .record:last-child { border-bottom: none; }
-    .record h3 { font-size: 1rem; line-height: 1.4; }
-    .record p { margin: 3px 0 0; font-size: .9rem; }
-    .date { color: var(--muted); font-size: .85rem; text-align: right; white-space: nowrap; padding-top: 2px; }
-    .section-note { max-width: 760px; margin-bottom: 20px; }
-    footer { border-top: 1px solid var(--line); padding: 26px 0 36px; color: var(--muted); font-size: .84rem; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    footer p { margin: 0; }
-    /* An alternating timeline on desktop, a single readable column on phones. */
-    .experience-timeline { list-style: none; padding: 12px 0 0; margin: 0; }
-    .timeline-item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr); padding-bottom: 24px; }
-    .timeline-item::before { content: ""; position: absolute; left: 50%; top: 34px; bottom: -34px; width: 2px; background: #a9c8ba; transform: translateX(-50%); }
-    .timeline-item:last-child { padding-bottom: 0; }
-    .timeline-item:last-child::before { display: none; }
-    .timeline-item::after { content: ""; position: absolute; left: 50%; top: 34px; transform: translate(-50%, -50%); z-index: 2; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); border: 3px solid var(--background); box-shadow: 0 0 0 1px #8fb5a3; }
-    .timeline-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; grid-column: 1; min-width: 0; overflow-wrap: anywhere; }
-    .timeline-item:nth-child(even) .timeline-card { grid-column: 3; }
-    .timeline-card::before { content: ""; position: absolute; height: 1px; width: 40px; right: -41px; top: 33px; background: #a9c8ba; }
-    .timeline-item:nth-child(even) .timeline-card::before { left: -41px; right: auto; }
-    .timeline-card summary { position: relative; display: grid; gap: 5px; padding: 23px 48px 23px 23px; cursor: pointer; list-style: none; }
-    .timeline-card summary::-webkit-details-marker { display: none; }
-    .timeline-card summary::marker { content: ""; }
-    .timeline-card summary:hover { background: #edf4ee; border-radius: 8px; }
-    .timeline-card summary:focus-visible { outline: 3px solid #317e6c; outline-offset: 3px; border-radius: 8px; }
-    .timeline-date { color: var(--accent); font-weight: 650; font-size: .82rem; }
-    .timeline-role { color: var(--ink); font-size: 1.07rem; font-weight: 670; line-height: 1.4; letter-spacing: -.012em; }
-    .timeline-org { color: var(--muted); font-size: .9rem; line-height: 1.45; }
-    .timeline-toggle { position: absolute; color: var(--accent); right: 17px; top: 21px; width: 24px; height: 24px; border: 1px solid #b6ccc1; border-radius: 50%; display: grid; place-items: center; }
-    .timeline-toggle::after { content: "+"; line-height: 1; font-size: 1.15rem; }
-    .timeline-card[open] .timeline-toggle::after { content: "−"; }
-    .timeline-description { border-top: 1px solid var(--line); margin: 0 23px; padding: 17px 0 20px; color: var(--text); font-size: .91rem; }
-    .timeline-description p:last-child { margin-bottom: 0; }
-    @media (max-width: 760px) {
-      .timeline-item { display: block; padding-left: 31px; padding-bottom: 20px; }
-      .timeline-item::before, .timeline-item::after { left: 9px; }
-      .timeline-card::before, .timeline-item:nth-child(even) .timeline-card::before { left: -23px; right: auto; width: 22px; }
-      .timeline-card summary { padding-left: 18px; padding-right: 43px; }
-      .timeline-description { margin: 0 18px; }
-    }
-    @media(max-width: 800px) {
-      .wrap { width: calc(100% - 42px); }
-      .intro { grid-template-columns: 1fr; gap: 30px; padding: 46px 0; }
-      .profile { margin: 0; }
-    }
-    @media(max-width: 550px) {
-      nav { flex-direction: column; align-items: flex-start; justify-content: center; gap: 13px; padding: 19px 0; }
-      .nav-links { gap: 14px; }
-      .nav-links a { font-size: .81rem; }
-      .wrap { width: calc(100% - 36px); }
-      .research { grid-template-columns: 1fr; padding: 23px; gap: 20px; }
-      .research-stats { border-left: 0; border-top: 1px solid #cbdacf; padding: 19px 0 0; flex-direction: row; justify-content: flex-start; gap: 35px; }
-      .project-grid { grid-template-columns: 1fr; }
-      .project { padding: 22px; }
-      .record { grid-template-columns: 1fr; gap: 7px; }
-      .date { text-align: left; }
-      .section { padding: 34px 0; }
-      .section-header { align-items: flex-start; }
-    }
-    @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+  <meta name="theme-color" content="#faf9f5">
+  <title>Rahym Faisal Khan | Computer Science at LUMS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="https://rahymfaisalkhan.github.io/">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <div class="wrap">
-      <nav aria-label="Main navigation">
-        <a class="brand" href="#about">Rahym Faisal Khan</a>
-        <div class="nav-links">
-          <a href="#research">Research</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="cv.pdf">CV</a>
-        </div>
-      </nav>
-    </div>
+  <header class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#top" aria-label="Rahym Faisal Khan, home">RFK</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="cv.pdf">CV ↗</a>
+    </nav>
   </header>
   <main class="wrap" id="main">
-    <section class="intro" id="about" aria-labelledby="name">
+    <section class="intro" aria-labelledby="name" id="about">
       <div>
-        <p class="kicker">Computer Science Undergraduate · LUMS</p>
+        <p class="category">Computer Science · LUMS</p>
         <h1 id="name">Rahym Faisal Khan</h1>
-        <p class="lead">I am a computer science undergraduate at Lahore University of Management Sciences, interested in how machine learning methods behave when they become part of larger software systems.</p>
-        <p>My current research examines prediction-guided continuous integration workflows. I also enjoy building distributed systems and exploring efficient machine learning architectures.</p>
+        <p>I’m a computer science undergraduate at Lahore University of Management Sciences, expecting to graduate in June 2027.</p>
+        <p>I’m interested in machine learning and distributed systems. For my thesis, I study whether predicting build failures can help teams run fewer builds without missing bugs.</p>
         <div class="contact">
-          <a class="button primary" href="cv.pdf">View CV <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="button" href="https://github.com/RahymFaisalKhan">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="button" href="https://www.linkedin.com/in/rahym-faisal-633a6b2b4/">LinkedIn <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="primary" href="cv.pdf">View CV <span>↗</span></a>
+          <a href="https://github.com/RahymFaisalKhan">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/rahym-faisal-633a6b2b4/">LinkedIn ↗</a>
         </div>
       </div>
-      <aside class="profile" aria-label="Academic background and research interests">
-        <h2>Education</h2>
-        <p><strong>BS Computer Science</strong><br>Lahore University of Management Sciences<br><span>Expected graduation: June 2027</span></p>
-        <h2>Research interests</h2>
-        <ul>
-          <li>Machine learning systems</li>
-          <li>AI and software engineering</li>
-          <li>Distributed systems</li>
-          <li>Efficient and reliable machine learning</li>
-        </ul>
-      </aside>
+      <figure>
+        <img src="graph.svg" alt="Two densely connected groups of nodes linked by a single orange edge." width="440" height="330">
+        <figcaption>Fig. 1 &nbsp; A graph bottleneck · <a href="#taso">TASO-GMoE ↓</a></figcaption>
+      </figure>
     </section>
-
     <section class="section" id="research" aria-labelledby="research-heading">
       <h2 id="research-heading">Research</h2>
-      <article class="research">
-        <div>
-          <h3>Evaluating Build-Outcome Predictors for Prediction-Guided Continuous Integration Batching</h3>
-          <p class="meta">Senior thesis · Supervised by Dr. Abdul Ali Bangash</p>
-          <p>Does better build-outcome prediction necessarily reduce redundant build executions? My thesis evaluates predictors within continuous integration batching workflows, considering the role of workflow configuration, historical information and failure detection.</p>
-          <p class="status">Manuscript in preparation</p>
-        </div>
-        <div class="research-stats" aria-label="Study scope">
-          <div class="metric"><strong>42</strong><span>open-source projects</span></div>
-          <div class="metric"><strong>3</strong><span>build predictors</span></div>
-        </div>
+      <article>
+        <p class="category">Senior thesis · Manuscript in preparation</p>
+        <h3>Evaluating Build-Outcome Predictors for Prediction-Guided Continuous Integration Batching</h3>
+        <p class="meta">Supervised by Dr. Abdul Ali Bangash</p>
+        <p>Does a more accurate prediction of whether a build will pass actually save work? In continuous integration, teams can test several changes together to reduce the number of builds. If the batch fails, finding the responsible change can take extra builds.</p>
+        <p>I compare three predictors across 42 open-source projects, examining how batching rules and the build history available to each predictor affect redundant builds and failure detection.</p>
       </article>
     </section>
-
     <section class="section" id="projects" aria-labelledby="projects-heading">
       <div class="section-header">
         <h2 id="projects-heading">Selected projects</h2>
@@ -201,9 +56,8 @@
       <div class="project-grid">
         <article class="project">
           <p class="category">Graph learning</p>
-          <h3>TASO-GMoE</h3>
-          <p>Topology-aware graph mixture of experts using GCN, GraphSAGE and GIN/GINE to address limitations of message-passing graph neural networks. Designed a structural routing and evaluation setup.</p>
-          <p class="result">Investigated expert selection around graph bottlenecks.</p>
+          <h3 id="taso"><a href="https://github.com/RahymFaisalKhan/TASO-GMoE">TASO-GMoE ↗</a></h3>
+          <p>How should a graph neural network route information when many paths pass through a few nodes? I designed a way to use graph structure to select among GCN, GraphSAGE and GIN/GINE experts.</p>
           <p class="tools">Python · PyTorch · Graph neural networks</p>
         </article>
         <article class="project">
@@ -222,7 +76,7 @@
           <p class="category">Efficient machine learning</p>
           <h3>Maternal health assessment</h3>
           <p>Optimized a MobileNet model through distillation and quantization, integrating it into an Android prototype for on-device inference.</p>
-          <p class="result">65.5% lower desktop CPU inference latency; 64.5% smaller model in the evaluated configuration.</p>
+          <p class="result">In desktop CPU tests, inference latency fell by 65.5% and model size by 64.5%.</p>
           <p class="tools">Kotlin · MobileNet · Knowledge distillation</p>
         </article>
         <article class="project">
@@ -340,7 +194,7 @@
   </main>
   <footer>
     <div class="wrap">
-      <p>Rahym Faisal Khan</p>
+      <a href="#top">Back to top ↑</a>
       <p><a href="https://github.com/RahymFaisalKhan">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/rahym-faisal-633a6b2b4/">LinkedIn</a> &nbsp;·&nbsp; <a href="cv.pdf">CV</a></p>
     </div>
   </footer>
