@@ -6,9 +6,9 @@
   <meta name="description" content="Rahym Faisal Khan, Computer Science student at LUMS. Research and projects in machine learning systems, software engineering and distributed systems.">
   <meta name="theme-color" content="#143453">
   <title>Rahym Faisal Khan | Computer Science at LUMS</title>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <link rel="canonical" href="https://rahymfaisalkhan.github.io/">
-  <script defer src="map.js?v=8"></script>
+  <script defer src="map.js?v=9"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -40,31 +40,23 @@
       <h2>About</h2>
       <p>I’m a final-year computer science student at Lahore University of Management Sciences (LUMS), expecting to graduate in June 2027. I’m interested in how machine learning can help developers build and test software.</p>
       <p>My <a href="#research">senior thesis</a> asks whether predicting which code changes will fail can help teams run fewer builds. I’m comparing three predictors across 42 open-source projects.</p>
-      <p>I’ve also worked with physicians on <a href="#health">digital health tools</a> at the LUMS Learning Institute and <a href="#experience">taught labs</a> for introductory programming courses.</p>
+      <p>At the LUMS Learning Institute, I’ve worked with physicians on <a href="#health">a maternal health app</a> and <a href="#radiology">radiology reporting</a>. I’ve also been a <a href="#experience">teaching assistant for four courses</a>, from introductory programming to graduate natural language processing.</p>
     </section>
-    <section id="interests" aria-labelledby="map-title">
-      <h2 id="map-title">Research interests</h2>
-      <div class="map">
-        <svg aria-hidden="true"></svg>
-        <div class="areas" aria-label="Highlight related work" role="group">
-          <button data-area="ml" aria-pressed="false">Machine learning</button>
-          <button data-area="se" aria-pressed="false">Software engineering</button>
-          <button data-area="health" aria-pressed="false">Digital health</button>
-          <button data-area="systems" aria-pressed="false">Computer systems</button>
-        </div>
-        <div class="work">
-          <a data-areas="ml" href="#graph-learning">Graph learning</a>
-          <a data-areas="ml" href="#neural">Neural decoding</a>
-          <a data-areas="ml se" href="#research">Build prediction</a>
-          <a data-areas="ml health" href="#health">Maternal health</a>
-          <a data-areas="health se" href="#radiology">Radiology reporting</a>
-          <a data-areas="systems" href="#systems">Raft consensus</a>
-          <a data-areas="systems" href="#shell">UNIX shell</a>
-        </div>
+    <section id="interests" aria-labelledby="map-title" hidden>
+      <h2 id="map-title">Explore my work</h2>
+      <div class="map" role="group" aria-label="Choose a topic to see related work">
+        <canvas aria-hidden="true"></canvas>
+        <button data-topic="teaching" style="--x:15%;--y:29%"><span>Teaching</span></button>
+        <button data-topic="research" style="--x:48%;--y:15%"><span>Research</span></button>
+        <button data-topic="systems" style="--x:83%;--y:24%"><span>Systems</span></button>
+        <button data-topic="ml" style="--x:34%;--y:47%"><span>Machine learning</span></button>
+        <button data-topic="software" style="--x:68%;--y:51%"><span>Software engineering</span></button>
+        <button data-topic="health" style="--x:22%;--y:78%"><span>Digital health</span></button>
+        <button data-topic="industry" style="--x:75%;--y:80%"><span>Internships</span></button>
       </div>
-      <p class="hint">Select an interest to trace its connections, or follow a project link.</p>
+      <div class="matches" aria-live="polite"></div>
     </section>
-    <section id="research">
+    <section id="research" data-topics="research ml software" data-label="Senior thesis on build prediction">
       <h2>Senior thesis</h2>
       <h3>Evaluating Build-Outcome Predictors for Prediction-Guided Continuous Integration Batching</h3>
       <p class="meta">Manuscript in preparation · Supervised by Dr. Abdul Ali Bangash</p>
@@ -72,28 +64,32 @@
       <p>I study how much a predictor’s accuracy matters once it’s part of this process. I compare how many builds each approach requires and when it detects failures, varying the batching rules and how much build history the predictor sees.</p>
     </section>
     <section id="projects">
-      <h2>Selected projects</h2>
-      <article id="graph-learning">
+      <h2>Projects</h2>
+      <div class="search" hidden>
+        <input type="search" aria-label="Search projects" placeholder="Search by project, topic or technology">
+        <span role="status"></span>
+      </div>
+      <article id="graph-learning" data-topics="ml">
         <h3 id="taso"><a href="https://github.com/RahymFaisalKhan/TASO-GMoE">TASO-GMoE</a></h3>
         <p>When many paths in a graph pass through a few nodes, information can get lost. I designed a routing method that uses graph structure to choose among three graph neural network architectures, GCN, GraphSAGE and GIN/GINE.</p>
       </article>
-      <article id="systems">
+      <article id="systems" data-topics="systems software">
         <h3>Raft consensus in Go</h3>
         <p>I built a replicated state machine in Go. Servers elect a leader, replicate log entries over RPC and commit changes once a majority agrees.</p>
       </article>
-      <article id="neural">
+      <article id="neural" data-topics="ml">
         <h3>Decoding movement from neural recordings</h3>
         <p>I compared temporal convolutional and recurrent networks in PyTorch to see how well they could predict motor behavior from sparse Purkinje-cell recordings.</p>
       </article>
-      <article id="health">
+      <article id="health" data-topics="ml health">
         <h3>Maternal health assessment on Android</h3>
         <p>I used knowledge distillation and quantization to fit a MobileNet model into an Android prototype. The model was 64.5% smaller, and inference latency fell by 65.5% in desktop CPU tests.</p>
       </article>
-      <article id="radiology">
+      <article id="radiology" data-topics="health software">
         <h3>Radiology reporting</h3>
         <p>I built a React and Node.js application that drafts clinical impressions from structured findings. Physicians can review, edit and approve each draft.</p>
       </article>
-      <article id="shell">
+      <article id="shell" data-topics="systems software">
         <h3>UNIX shell</h3>
         <p>I wrote a shell in C that runs scripts and interactive commands, handles quoted arguments and supports pipelines, I/O redirection and conditional execution.</p>
       </article>
@@ -101,7 +97,7 @@
     <section class="section" id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Experience</h2>
       <ol class="experience-timeline" aria-label="Professional and teaching experience, most recent start dates first">
-        <li class="timeline-item teaching">
+        <li class="timeline-item" id="nlp" data-topics="teaching ml" data-label="Natural Language Processing">
           <details class="timeline-card">
             <summary>
               <span class="timeline-date"><time datetime="2026-08">Aug 2026</time> – Present</span>
@@ -113,7 +109,7 @@
             </div>
           </details>
         </li>
-        <li class="timeline-item teaching">
+        <li class="timeline-item" id="programming" data-topics="teaching" data-label="Introduction to Programming">
           <details class="timeline-card">
             <summary>
               <span class="timeline-date"><time datetime="2026-08">Aug 2026</time> – Present</span>
@@ -125,7 +121,7 @@
             </div>
           </details>
         </li>
-        <li class="timeline-item industry" id="internships">
+        <li class="timeline-item" id="internships" data-topics="industry health ml software" data-label="Digital Health Capstone · LUMS">
           <details class="timeline-card">
             <summary>
               <span class="timeline-date"><time datetime="2026-07">Jul 2026</time> – Present</span>
@@ -138,7 +134,7 @@
             </div>
           </details>
         </li>
-        <li class="timeline-item industry">
+        <li class="timeline-item" id="techlogix" data-topics="industry software" data-label="Software engineering · Techlogix">
           <details class="timeline-card">
             <summary>
               <span class="timeline-date"><time datetime="2026-07">Jul 2026</time> – <time datetime="2026-08">Aug 2026</time></span>
@@ -150,7 +146,7 @@
             </div>
           </details>
         </li>
-        <li class="timeline-item teaching">
+        <li class="timeline-item" id="data-science" data-topics="teaching ml" data-label="Data Science">
           <details class="timeline-card">
             <summary>
               <span class="timeline-date"><time datetime="2025-12">Dec 2025</time> – Present</span>
@@ -162,7 +158,7 @@
             </div>
           </details>
         </li>
-        <li class="timeline-item teaching">
+        <li class="timeline-item" id="problem-solving" data-topics="teaching" data-label="Computational Problem Solving">
           <details class="timeline-card">
             <summary>
               <span class="timeline-date"><time datetime="2025-09">Sep 2025</time> – <time datetime="2025-12">Dec 2025</time></span>
@@ -174,7 +170,7 @@
             </div>
           </details>
         </li>
-        <li class="timeline-item industry">
+        <li class="timeline-item" id="bank" data-topics="industry software" data-label="Software engineering · Bank of Punjab">
           <details class="timeline-card">
             <summary>
               <span class="timeline-date"><time datetime="2025-05">May 2025</time> – <time datetime="2025-07">Jul 2025</time></span>
