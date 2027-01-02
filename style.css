@@ -174,3 +174,11 @@ footer { padding-block: 2rem; text-align: right; font-size: .9rem }
   article, li { break-inside: avoid }
   :root { font-size: 11pt }
 }
+
+.more { font-size:.91rem; margin-top:.7rem }
+.more dt { font-weight:600; margin-top:.75rem }
+.more dd { margin:0 }
+@media (min-width: 1000px) {
+  .more { display:grid; grid-template-columns: 12rem 1fr; row-gap:.65rem }
+  .more dt { margin:0 }
+}
