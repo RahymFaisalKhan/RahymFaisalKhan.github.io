@@ -7,22 +7,19 @@ GitHub Pages publishes the root of main. Preview locally with
 
 ## Adding a project
 
-Copy an article inside the projects section of index.html. Give it a unique ID,
-a short heading, and one or more space-separated topics from the map buttons.
-Use a public repository link only when the work can be shared.
+Add one article inside the selected projects section of index.html.
+Use a unique ID and link the title to the public repository.
 
 ```html
-<article id="unique-project-slug" data-topics="ml systems">
-  <h3>Project title</h3>
-  <p>Describe the problem, your contribution, tools and a verified result.</p>
+<article id="project-slug">
+  <h3><a href="https://github.com/RahymFaisalKhan/project-slug">Project title</a></h3>
+  <p>Describe the problem, your contribution and a verified result.</p>
 </article>
 ```
 
-The search index and graph results come from those articles. Set data-label
-for a shorter graph link. The existing topics are research, ml, systems,
-software, health, teaching and industry. An item tagged with multiple topics
-connects those hubs. Small background dots are decorative. The number of
-hubs stays fixed as the collection grows.
+Keep the strongest projects near the top. Preserve existing IDs because the
+sidebar graph and biography link to them. Keep raw project ZIP files outside
+this public website repository.
 
 Keep cv.pdf redacted for public distribution. Review ongoing roles, thesis
 status and expected graduation date before each application cycle.

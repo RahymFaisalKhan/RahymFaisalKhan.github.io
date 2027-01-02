@@ -2,29 +2,20 @@
 const map = document.querySelector('.map');
 const canvas = map.querySelector('canvas');
 const context = canvas.getContext('2d');
-const buttons = [...map.querySelectorAll('button')];
-const items = [...document.querySelectorAll('[data-topics]')];
-const projects = [...document.querySelectorAll('#projects article')];
-const matches = document.querySelector('.matches');
+const links = [...map.querySelectorAll('a')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const groups = buttons.map(button => items.filter(item =>
-  item.dataset.topics.split(' ').includes(button.dataset.topic)));
-const hubs = buttons.map(() => ({x:0,y:0}));
-const branches = [];
-for (const [i,group] of groups.entries()) {
-  for (let j=0;j<i;j++) {
-    if (group.some(item => groups[j].includes(item))) branches.push([i,j]);
-  }
-}
-function scatter() { return hubs.flatMap(({x,y}, group) =>
-  Array.from({length: Math.min(24, 10 + groups[group].length)}, (_, i) => {
+const hubs = links.map(link => ({
+  x: parseFloat(link.style.left) / 100,
+  y: parseFloat(link.style.top) / 100
+}));
+const branches = [[0,1],[0,2],[0,3],[1,3],[1,4],[2,3],[2,5],[3,4],[3,5],[3,6],[4,6],[5,6]];
+const points = hubs.flatMap(({x,y}, group) =>
+  Array.from({length: 14}, (_, i) => {
     const angle = i * 2.4 + group;
-    const radius = 0.05 + (i%15) * 0.008;
+    const radius = 0.055 + i * 0.008;
     return {group, x: x + radius * Math.cos(angle), y: y + radius * Math.sin(angle)};
   }).filter(p => p.x > .01 && p.x < .99 && p.y > .01 && p.y < .99)
 );
-}
-let points = [];
 let active = -1;
 let pointer;
 let frame;
@@ -34,7 +25,7 @@ let lastInteraction = 0;
 function draw(time = 0) {
   const w = canvas.width;
   const h = canvas.height;
-  const unit = Math.min(w / 380, h / 330);
+  const unit = w / 430;
   context.clearRect(0, 0, w, h);
   function line(a, b, color, weight) {
     context.strokeStyle = color;
@@ -86,29 +77,18 @@ function refresh() {
   lastInteraction = performance.now();
   draw(lastInteraction);
 }
-const observer = new ResizeObserver(() => {
-  const bounds = map.getBoundingClientRect();
-  buttons.forEach((button,i) => {
-    const rect = button.getBoundingClientRect();
-    hubs[i].x = (rect.left+rect.width/2-bounds.left)/bounds.width;
-    hubs[i].y = (rect.top+18-bounds.top)/bounds.height;
-  });
-  points = scatter();
+new ResizeObserver(() => {
   canvas.width = Math.round(map.clientWidth * devicePixelRatio);
   canvas.height = Math.round(map.clientHeight * devicePixelRatio);
   refresh();
-});
-observer.observe(map);
-buttons.forEach(button => observer.observe(button));
+}).observe(map);
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   refresh();
-});
-observer.observe(map);
-buttons.forEach(button => observer.observe(button));
+}).observe(map);
 reduced.addEventListener('change', refresh);
 map.onpointermove = event => {
-  if (reduced.matches || event.pointerType === 'touch') return;
+  if (reduced.matches) return;
   lastInteraction = performance.now();
   if (!frame) frame = requestAnimationFrame(draw);
   const rect = map.getBoundingClientRect();
@@ -116,96 +96,27 @@ map.onpointermove = event => {
 };
 map.onpointerleave = () => { pointer = null; refresh(); };
 
-
-let selected = -1;
-function highlight(i) {
-  active = i;
+function highlight(index) {
+  active = index;
+  links.forEach((link,i) => link.classList.toggle('active', i === index));
   refresh();
 }
-
-function choose(i) {
-  selected = i;
-  highlight(i);
-  buttons.forEach((button,j) => button.setAttribute('aria-pressed',i===j));
-  matches.replaceChildren();
-  if (i < 0) {
-    matches.append('Select a topic to explore related work, or ');
-    const all = document.createElement('a');
-    all.href = '#projects';
-    all.textContent = 'browse all projects ↓';
-    matches.append(all);
-    return;
-  }
-  const title = document.createElement('strong');
-  title.textContent = buttons[i].textContent;
-  const list = document.createElement('ul');
-  for (const item of groups[i]) {
-    const li = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = '#' + item.id;
-    link.textContent = item.dataset.label || item.querySelector('h3').textContent;
-    li.append(link);
-    list.append(li);
-  }
-  matches.append(title,list);
-  if (matches.getBoundingClientRect().bottom > innerHeight) {
-    matches.scrollIntoView({block:'nearest', behavior:reduced.matches ? 'instant' : 'smooth'});
-  }
+for (const link of [...links, ...document.querySelectorAll('header nav a')]) {
+  const index = links.findIndex(node => node.hash === link.hash);
+  if (index < 0) continue;
+  link.onpointerenter = link.onfocus = () => highlight(index);
+  link.onpointerleave = link.onblur = () => highlight(-1);
 }
-buttons.forEach((button,i) => {
-  button.onclick = () => choose(selected === i ? -1 : i);
-  button.onpointerenter = event => { if (event.pointerType !== 'touch') highlight(i); };
-  button.onfocus = () => highlight(i);
-  button.onblur = button.onpointerleave = () => highlight(selected);
-});
-map.onkeydown = event => { if (event.key === 'Escape') choose(-1); };
-choose(-1);
-document.querySelector('#interests').hidden = false;
 
-const search = document.querySelector('.search');
-const field = search.querySelector('input');
-const vocabulary = projects.map(project => {
-  const topics = buttons.filter((_,i) => groups[i].includes(project));
-  return [project.textContent,project.dataset.topics,...topics.map(t => t.textContent)]
-    .join(' ').toLowerCase().split(/[^a-z0-9+#]+/);
-});
-function filterProjects() {
-  const terms = field.value.toLowerCase().split(/[^a-z0-9+#]+/).filter(Boolean);
-  let count = 0;
-  projects.forEach((project,i) => {
-    project.hidden = !terms.every(term => vocabulary[i].some(word => word.startsWith(term)));
-    if (!project.hidden) count++;
-  });
-  search.querySelector('span').textContent = count ? count+' of '+projects.length : 'No matches';
-}
-search.hidden = false;
-field.oninput = filterProjects;
-filterProjects();
-
-// Clear a conflicting search before the browser scrolls to a deep link.
-function reveal(hash) {
-  const target = document.getElementById(hash.slice(1));
-  if (hash === '#projects' || target?.closest('article[hidden]')) {
-    field.value = '';
-    filterProjects();
-  }
-  const role = target?.querySelector(':scope > details');
-  if (role) role.open = true;
-}
-document.addEventListener('click', event => {
-  const link = event.target.closest('a[href^="#"]');
-  if (link) reveal(link.hash);
-});
-window.addEventListener('hashchange', () => reveal(location.hash));
-reveal(location.hash);
-
-const nav = [...document.querySelectorAll('nav a[href^="#"]:not(.brand)')];
+// Follow the section currently being read.
+const sections = [...document.querySelectorAll('main section')];
+const navigation = [...document.querySelectorAll('nav a')];
 function markSection() {
-  const current = nav.filter(link => document.querySelector(link.hash).getBoundingClientRect().top < 140).pop() || nav[0];
-  for (const link of nav) {
-    if (link === current) link.setAttribute('aria-current','location');
+  const current = sections.filter(section => section.getBoundingClientRect().top <= 100).pop() || sections[0];
+  for (const link of navigation) {
+    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
 }
-addEventListener('scroll',markSection,{passive:true});
+addEventListener('scroll', markSection, {passive: true});
 markSection();
