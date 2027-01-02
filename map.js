@@ -1,122 +1,170 @@
-// Keep links fixed for touch and keyboard users. Only the surrounding mesh moves.
-const map = document.querySelector('.map');
-const canvas = map.querySelector('canvas');
-const context = canvas.getContext('2d');
-const links = [...map.querySelectorAll('a')];
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const hubs = links.map(link => ({
-  x: parseFloat(link.style.left) / 100,
-  y: parseFloat(link.style.top) / 100
-}));
-const branches = [[0,1],[0,2],[0,3],[1,3],[1,4],[2,3],[2,5],[3,4],[3,5],[3,6],[4,6],[5,6]];
-const points = hubs.flatMap(({x,y}, group) =>
-  Array.from({length: 14}, (_, i) => {
-    const angle = i * 2.4 + group;
-    const radius = 0.055 + i * 0.008;
-    return {group, x: x + radius * Math.cos(angle), y: y + radius * Math.sin(angle)};
-  }).filter(p => p.x > .01 && p.x < .99 && p.y > .01 && p.y < .99)
-);
-let active = -1;
-let pointer;
-let frame;
-let visible = false;
-let lastInteraction = 0;
+const graph = document.querySelector('.map');
+const topics = [...graph.querySelectorAll('.topic')];
+const dialog = document.querySelector('dialog');
+const title = dialog.querySelector('h2');
+const content = dialog.querySelector('.content');
+const next = dialog.querySelector('.next');
 
-function draw(time = 0) {
-  const w = canvas.width;
-  const h = canvas.height;
-  const unit = w / 430;
-  context.clearRect(0, 0, w, h);
-  function line(a, b, color, weight) {
-    context.strokeStyle = color;
-    context.lineWidth = weight * unit;
-    context.beginPath();
-    context.moveTo(a.x * w, a.y * h);
-    context.lineTo(b.x * w, b.y * h);
-    context.stroke();
+// The full, linkable profile is the source for each topic preview.
+function preview(index) {
+  const topic = topics[index];
+  const items = document.querySelectorAll('#profile :is(' + topic.dataset.items + ')');
+  const following = (index + 1) % topics.length;
+  title.textContent = topic.querySelector('strong').textContent;
+  next.textContent = topics[following].querySelector('strong').textContent + ' →';
+  next.onclick = () => preview(following);
+  content.replaceChildren();
+  const list = document.createElement('ol');
+  for (const item of items) {
+    const copy = item.cloneNode(true);
+    if (copy.matches('section')) {
+      copy.querySelector('h2').remove();
+      content.append(...copy.children);
+    } else if (copy.matches('li')) {
+      list.append(copy);
+    } else content.append(copy);
   }
-  for (const [a,b] of branches) {
-    const highlighted = active === a || active === b;
-    line(hubs[a], hubs[b], highlighted ? '#b34320' : '#2047aa66', highlighted ? 1.8 : 1);
+  if (list.children.length) {
+    content.append(list);
+    list.querySelector('details').open = true;
   }
-  const mesh = points.map((p, i) => {
-    if (reduced.matches) return p;
-    const phase = time * .00055 + i;
-    let x = p.x + .013 * Math.sin(phase);
-    let y = p.y + .014 * Math.cos(phase * 1.3);
-    if (pointer) {
-      const dx = x - pointer.x;
-      const dy = y - pointer.y;
-      const force = Math.max(0, 1 - Math.hypot(dx, dy) / .23);
-      x += force * dx;
-      y += force * dy;
-    }
-    return {x, y, group: p.group};
-  });
-  mesh.forEach((p,i) => {
-    const selected = p.group === active;
-    const ink = selected ? '#a43a16' : '#2047aa';
-    line(p, hubs[p.group], ink + '40', .8);
-    for (let j = 0; j < i; j++) {
-      const q = mesh[j];
-      if ((p.x-q.x)**2 + (p.y-q.y)**2 < .014)
-        line(p, q, ink + '44', .8);
-    }
-    context.fillStyle = ink;
-    context.beginPath();
-    context.arc(p.x*w, p.y*h, (1.5 + i%4 * .45)*unit, 0, Math.PI*2);
-    context.fill();
-  });
-  frame = null;
-  if (visible && !reduced.matches && time - lastInteraction < 4000)
-    frame = requestAnimationFrame(draw);
+  content.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  content.scrollTop = 0;
+  if (!dialog.open) dialog.showModal();
+  dialog.querySelector('button').focus();
 }
-
-function refresh() {
-  cancelAnimationFrame(frame);
-  lastInteraction = performance.now();
-  draw(lastInteraction);
-}
-new ResizeObserver(() => {
-  canvas.width = Math.round(map.clientWidth * devicePixelRatio);
-  canvas.height = Math.round(map.clientHeight * devicePixelRatio);
-  refresh();
-}).observe(map);
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  refresh();
-}).observe(map);
-reduced.addEventListener('change', refresh);
-map.onpointermove = event => {
-  if (reduced.matches) return;
-  lastInteraction = performance.now();
-  if (!frame) frame = requestAnimationFrame(draw);
-  const rect = map.getBoundingClientRect();
-  pointer = {x: (event.clientX-rect.left)/rect.width, y: (event.clientY-rect.top)/rect.height};
+topics.forEach((topic,i) => {
+  topic.setAttribute('aria-haspopup','dialog');
+  topic.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    preview(i);
+  };
+});
+dialog.querySelector('button').onclick = () => dialog.close();
+dialog.querySelector('a').onclick = () => dialog.close();
+dialog.onclick = event => {
+  if (event.target !== dialog) return;
+  const box = dialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) dialog.close();
 };
-map.onpointerleave = () => { pointer = null; refresh(); };
 
-function highlight(index) {
-  active = index;
-  links.forEach((link,i) => link.classList.toggle('active', i === index));
-  refresh();
-}
-for (const link of [...links, ...document.querySelectorAll('header nav a')]) {
-  const index = links.findIndex(node => node.hash === link.hash);
-  if (index < 0) continue;
-  link.onpointerenter = link.onfocus = () => highlight(index);
-  link.onpointerleave = link.onblur = () => highlight(-1);
+const canvas = graph.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const mobile = matchMedia('(max-width:740px)');
+let nodes, center, pointer, active = -1, frame, started = -Infinity;
+const blue = '#245ec2';
+
+function layout() {
+  const box = graph.getBoundingClientRect();
+  const scale = Math.min(2, devicePixelRatio);
+  canvas.width = box.width * scale;
+  canvas.height = box.height * scale;
+  ctx.setTransform(scale,0,0,scale,0,0);
+  function position(element) {
+    const r = element.getBoundingClientRect();
+    return {x:r.left-box.left+r.width/2, y:r.top-box.top+r.height/2, r:r.width/2};
+  }
+  center = position(graph.querySelector('.portrait'));
+  nodes = topics.map(topic => position(topic.querySelector('.symbol')));
+  cancelAnimationFrame(frame);
+  render(performance.now());
 }
 
-// Follow the section currently being read.
-const sections = [...document.querySelectorAll('main section')];
-const navigation = [...document.querySelectorAll('nav a')];
-function markSection() {
-  const current = sections.filter(section => section.getBoundingClientRect().top <= 100).pop() || sections[0];
-  for (const link of navigation) {
-    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+function dot(p, r, color) {
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,r,0,Math.PI*2);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function line(a,b,color,width=1) {
+  ctx.beginPath();
+  ctx.moveTo(a.x,a.y);
+  ctx.lineTo(b.x,b.y);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.stroke();
+}
+
+// Draw a small constellation around each link, leaving its label clear.
+function cluster(node,index,lit) {
+  const points = [];
+  const span = mobile.matches ? 22 : Math.min(68, graph.clientWidth*.05);
+  for (let i=0; i<19; i++) {
+    const angle = (i*2.4 + index*.8);
+    const radius = node.r + 7 + span * ((i*13)%19)/19;
+    const p = {x:node.x + Math.cos(angle)*radius, y:node.y + Math.sin(angle)*radius};
+    if (p.y > node.y+node.r+2) continue;
+    if (pointer && !reduced.matches) {
+      const dx = p.x-pointer.x, dy = p.y-pointer.y;
+      const f = Math.max(0,1-Math.hypot(dx,dy)/85);
+      p.x += dx*f*.65;
+      p.y += dy*f*.65;
+    }
+    for (const q of points) {
+      if (Math.hypot(q.x-p.x,q.y-p.y)<span*.76+8)
+        line(p,q,lit?'#245ec285':'#245ec23d',.8);
+    }
+    points.push(p);
+    dot(p,(i%4===0?3:1.8)*(mobile.matches ? .72 : 1),lit?blue:'#527fc7');
   }
 }
-addEventListener('scroll', markSection, {passive: true});
-markSection();
+
+function render(time=0) {
+  if (!nodes) return;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const progress = reduced.matches ? 1 : Math.min(1,Math.max(0,(time-started)/850));
+  nodes.forEach((node,i) => {
+    const side = i%2 ? 1 : -1;
+    const lit = active===i;
+    const lower = i>=4;
+    const start = lower && mobile.matches ? nodes[i-2] : center;
+    const dx = node.x-start.x;
+    const dy = node.y-start.y;
+    const bend = lower ? Math.abs(dx)*.65 : 0;
+    const a = {x:start.x+dx*.46+side*bend,y:start.y+dy*.08};
+    const b = {x:node.x-dx*.32+side*bend,y:node.y-dy*.12};
+    if (lower && mobile.matches) {
+      // Leave the name and affiliation clear on narrow screens.
+      a.x = start.x + side*graph.clientWidth*.31;
+      a.y = start.y;
+      b.x = node.x + side*graph.clientWidth*.14;
+      b.y = node.y;
+    }
+    ctx.beginPath();
+    ctx.moveTo(start.x,start.y);
+    ctx.bezierCurveTo(a.x,a.y,b.x,b.y,node.x,node.y);
+    ctx.lineWidth = lit?2:1.2;
+    ctx.strokeStyle = lit?blue:'#91add9';
+    ctx.stroke();
+    const t = lit && progress<1 ? progress : .56;
+    const at = k => (1-t)**3*start[k]+3*t*(1-t)**2*a[k]+3*t*t*(1-t)*b[k]+t**3*node[k];
+    dot({x:at('x'),y:at('y')},lit?4:2.8,lit?blue:'#6189c9');
+    cluster(node,i,lit);
+  });
+  if (progress<1 && !reduced.matches) frame=requestAnimationFrame(render);
+}
+
+function select(index) {
+  active=index;
+  started=performance.now();
+  cancelAnimationFrame(frame);
+  render(started);
+}
+topics.forEach((link,i) => {
+  link.onfocus=link.onpointerenter=()=>select(i);
+  link.onblur=link.onpointerleave=()=>select(-1);
+});
+graph.onpointermove = event => {
+  if (reduced.matches || event.pointerType==='touch') return;
+  const box=graph.getBoundingClientRect();
+  pointer={x:event.clientX-box.left,y:event.clientY-box.top};
+  cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(render);
+};
+graph.onpointerleave = () => { pointer=null; select(-1); };
+new ResizeObserver(layout).observe(graph);
+mobile.addEventListener('change',layout);
