@@ -4,56 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Rahym Faisal Khan, Computer Science student at LUMS. Research and projects in machine learning systems, software engineering and distributed systems.">
-  <meta name="theme-color" content="#fafaf7">
+  <meta name="theme-color" content="#143453">
   <title>Rahym Faisal Khan | Computer Science at LUMS</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <link rel="canonical" href="https://rahymfaisalkhan.github.io/">
-  <script defer src="map.js?v=7"></script>
+  <script defer src="map.js?v=8"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <a class="brand" href="#top" aria-label="Rahym Faisal Khan, home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 14L10 4l10 5-5 11zM4 14l16-5M10 4l5 16"/><g fill="currentColor"><circle cx="4" cy="14" r="2"/><circle cx="10" cy="4" r="2"/><circle cx="20" cy="9" r="2"/><circle cx="15" cy="20" r="2"/></g></svg>RFK</a>
-    <nav aria-label="Contact and résumé">
-      <a href="mailto:rahymfaisal123@gmail.com">Email</a>
-      <a href="https://github.com/RahymFaisalKhan">GitHub</a>
-      <a href="https://www.linkedin.com/in/rahym-faisal-633a6b2b4/">LinkedIn</a>
-      <a class="cv" href="cv.pdf">CV <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18L18 6M7 6h11v11"/></svg></a>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top">Rahym Faisal Khan</a>
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="cv.pdf">CV <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
-  <main id="main">
-    <section class="stage" aria-label="Interactive profile">
-      <div class="map">
-        <canvas aria-hidden="true"></canvas>
-        <div class="identity">
-          <a href="#about" class="portrait" aria-label="About Rahym Faisal Khan"><img src="portrait.jpg" width="164" height="164" alt="Rahym Faisal Khan"></a>
-          <h1>Rahym Faisal Khan</h1>
-          <p>Computer Science at LUMS · Class of 2027</p>
-          <p>I study how machine learning can help software teams run fewer builds without missing failures.</p>
+  <main class="wrap" id="main">
+    <aside aria-label="Profile">
+      <img src="portrait.jpg" alt="Rahym Faisal Khan" width="184" height="184">
+      <div>
+        <h1>Rahym Faisal Khan</h1>
+        <p>BS Computer Science<br>LUMS · Class of 2027</p>
+        <div class="links">
+          <a href="mailto:rahymfaisal123@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg>Email</a>
+          <a href="https://github.com/RahymFaisalKhan"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-4q0-2-1-2c6-1 7-6 4-10l-.2-3-4 1a13 13 0 0 0-4 0L6 3v3c-3 4-2 9 4 10q-1 0-1 2"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/rahym-faisal-633a6b2b4/"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7m0-10v.1M11 10v7m0-4a3 3 0 0 1 6 0v4"/></svg>LinkedIn</a>
         </div>
-        <a class="topic" href="#research" data-items="#research"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 3H5v18h9M13 3l5 5v2M13 3v5h5M8 8h2M8 12h3M8 16h2M19 18l3 3M20 15a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg></span><strong>Research</strong><small>Senior thesis</small></a>
-        <a class="topic" href="#experience" data-items=".teaching"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></svg></span><strong>Teaching</strong><small>Four courses</small></a>
-        <a class="topic" href="#graph-learning" data-items="#graph-learning,#neural"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l9 5M7 18l9-5M5 8v8M7 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M7 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0M21 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M17 4l1 5M17 20l1-5"/></svg></span><strong>Machine learning</strong><small>Graph & neural models</small></a>
-        <a class="topic" href="#health" data-items="#health,#radiology"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C-7 8 6-2 12 6c6-8 19 2 0 15ZM3 12h5l2-3 3 7 2-4h6"/></svg></span><strong>Digital health</strong><small>Clinical software</small></a>
-        <a class="topic" href="#systems" data-items="#systems,#shell"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9l3 3-3 3M13 15h4"/></svg></span><strong>Systems</strong><small>Raft & UNIX</small></a>
-        <a class="topic" href="#internships" data-items=".industry"><span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11q9 5 18 0M12 12v3"/></svg></span><strong>Internships</strong><small>Three roles</small></a>
       </div>
-      <a class="read" href="#profile">Read full profile <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></svg></a>
-    </section>
-    <div id="profile">
-      <nav aria-label="Profile sections">
-        <a href="#top">↑ Graph</a><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
-      </nav>
+    </aside>
+    <div class="writing">
     <section id="about">
       <h2>About</h2>
-      <p>I’m Rahym, a final-year computer science student at Lahore University of Management Sciences (LUMS). I expect to graduate in June 2027. I study machine learning and distributed systems. My <a href="#research">senior thesis</a> asks whether a model that’s better at predicting software failures can also reduce the number of builds a team runs.</p>
-      <p>At the LUMS Learning Institute, I’ve worked with physicians on <a href="#health">a maternal health app and a radiology reporting tool</a>. I’ve also been a <a href="#experience">teaching assistant</a> for courses ranging from introductory programming to graduate natural language processing.</p>
+      <p>I’m a final-year computer science student at Lahore University of Management Sciences (LUMS), expecting to graduate in June 2027. I’m interested in how machine learning can help developers build and test software.</p>
+      <p>My <a href="#research">senior thesis</a> asks whether predicting which code changes will fail can help teams run fewer builds. I’m comparing three predictors across 42 open-source projects.</p>
+      <p>I’ve also worked with physicians on <a href="#health">digital health tools</a> at the LUMS Learning Institute and <a href="#experience">taught labs</a> for introductory programming courses.</p>
+    </section>
+    <section id="interests" aria-labelledby="map-title">
+      <h2 id="map-title">Research interests</h2>
+      <div class="map">
+        <svg aria-hidden="true"></svg>
+        <div class="areas" aria-label="Highlight related work" role="group">
+          <button data-area="ml" aria-pressed="false">Machine learning</button>
+          <button data-area="se" aria-pressed="false">Software engineering</button>
+          <button data-area="health" aria-pressed="false">Digital health</button>
+          <button data-area="systems" aria-pressed="false">Computer systems</button>
+        </div>
+        <div class="work">
+          <a data-areas="ml" href="#graph-learning">Graph learning</a>
+          <a data-areas="ml" href="#neural">Neural decoding</a>
+          <a data-areas="ml se" href="#research">Build prediction</a>
+          <a data-areas="ml health" href="#health">Maternal health</a>
+          <a data-areas="health se" href="#radiology">Radiology reporting</a>
+          <a data-areas="systems" href="#systems">Raft consensus</a>
+          <a data-areas="systems" href="#shell">UNIX shell</a>
+        </div>
+      </div>
+      <p class="hint">Select an interest to trace its connections, or follow a project link.</p>
     </section>
     <section id="research">
-      <h2>Research</h2>
-      <p>When several developers submit changes, a continuous integration system can test them together. A passing batch saves work. A failed batch can mean running more builds to identify which change broke it.</p>
-      <p>Can a better prediction of which changes will fail help a team run fewer builds? I’m comparing three predictors across 42 open-source projects. I look at how teams group changes, what build history the predictor can use, and when failures are detected.</p>
-      <p class="thesis"><strong>Senior thesis</strong> · <em>Evaluating Build-Outcome Predictors for Prediction-Guided Continuous Integration Batching</em><br>Supervised by Dr. Abdul Ali Bangash. Manuscript in preparation.</p>
+      <h2>Senior thesis</h2>
+      <h3>Evaluating Build-Outcome Predictors for Prediction-Guided Continuous Integration Batching</h3>
+      <p class="meta">Manuscript in preparation · Supervised by Dr. Abdul Ali Bangash</p>
+      <p>When several developers submit changes, a continuous integration system can test them together. If the batch passes, the team saves work. If it fails, finding the change that broke it can take several more builds.</p>
+      <p>I study how much a predictor’s accuracy matters once it’s part of this process. I compare how many builds each approach requires and when it detects failures, varying the batching rules and how much build history the predictor sees.</p>
     </section>
     <section id="projects">
       <h2>Selected projects</h2>
@@ -174,11 +190,6 @@
     </section>
     </div>
   </main>
-  <footer><a href="mailto:rahymfaisal123@gmail.com">rahymfaisal123@gmail.com</a><a href="#top">Back to graph ↑</a></footer>
-  <dialog aria-labelledby="topic-title">
-    <div class="bar"><h2 id="topic-title"></h2><button aria-label="Close">×</button></div>
-    <div class="content"></div>
-    <div class="bar"><a href="#profile">Read full profile</a><button class="next"></button></div>
-  </dialog>
+  <footer class="wrap"><a href="mailto:rahymfaisal123@gmail.com">rahymfaisal123@gmail.com</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
