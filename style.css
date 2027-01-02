@@ -66,7 +66,7 @@ figcaption { font-size: .85rem; font-weight: bold; color: #414c56; margin-bottom
   background: currentColor;
   box-shadow: 0 0 0 1px currentColor;
 }
-.map a:is(:hover, :focus-visible, .active), .map a[href="#projects"] { color: #a43a16 }
+.map a:is(:hover, :focus-visible, .active) { color: #a43a16 }
 .map a:is(:hover, :focus-visible, .active)::before { transform: scale(1.3) }
 .experience-timeline {
   --rail: #b0bfe1;
